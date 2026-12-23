@@ -1,0 +1,57 @@
+@media (min-width: 560px) {
+  #catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .filter-row { flex-direction: row; align-items: center; gap: var(--space-lg); }
+  .filter-title { width: 104px; flex-shrink: 0; }
+  #catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bank-cards,
+  .guest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .admin-payments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-toolbar .search { flex: 1 1 200px; }
+  .admin-toolbar select { flex: 0 1 auto; }
+}
+
+@media (min-width: 1080px) {
+  .columns { grid-template-columns: minmax(0, 1fr) var(--sidebar-width); }
+  #catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .admin-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1440px) {
+  #catalog { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .version { display: none; }
+  .header-cart { margin-left: 0; }
+  .header-cart-label { max-width: 120px; }
+  .search, .num { flex: 1 1 100%; width: auto; }
+  .fields button { flex: 1 1 auto; }
+  .fields .step { flex: 0 0 auto; }
+  .admin-toolbar .search,
+  .admin-toolbar select { flex: 1 1 100%; }
+  .cat-rename { width: 100%; }
+  .stage-step { flex: 1 1 45%; }
+  .bank-form .fields input { flex: 1 1 100%; }
+  .bank-form .fields button { flex: 1 1 100%; }
+}
+
+@media (max-width: 400px) {
+  .container { padding: var(--space-lg) var(--space-md) var(--space-2xl); }
+  .header { padding: var(--space-sm) var(--space-md); }
+  .nav-btn { padding: var(--space-xs) var(--space-sm); font-size: var(--font-size-sm); }
+  .bank-sum { font-size: var(--font-size-2xl); }
+  .total-row.sum b { font-size: var(--font-size-xl); }
+  .product.selected::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+  }
+  .category-label { max-width: calc(100% - 24px); }
+}
