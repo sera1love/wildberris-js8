@@ -1,0 +1,20 @@
+/* Служебное скрытие: единственное обоснованное исключение с !important.
+   Разделы и панели используют display: grid / flex, которые при равной
+   специфичности переопределили бы обычный .hidden и показали бы закрытые данные. */
+.hidden { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nowrap { white-space: nowrap; }
+.text-muted { color: var(--color-text-muted); }
+.text-right { text-align: right; }
