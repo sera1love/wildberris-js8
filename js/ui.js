@@ -184,12 +184,12 @@ export function renderCatalog(list, onDetails) {
   const selectedId = store.getSession().selectedId;
   list.forEach(function (product) {
     const card = document.createElement("div");
-    card.className = product.id === selectedId ? "product selected" : "product";
+    card.className = product.id === selectedId ? "product card selected" : "product card";
     card.innerHTML =
       '<span class="name">' + esc(product.name) + "</span>" +
       '<span class="category-label">' + esc(product.category) + "</span>" +
       '<span class="price">' + fmt(product.price) + " ₽</span>" +
-      '<button class="more">Подробнее</button>';
+      '<button class="more btn btn-ghost btn-block">Подробнее</button>';
     card.querySelector(".more").addEventListener("click", function () { onDetails(product.id); });
     el.catalog.appendChild(card);
   });
@@ -246,7 +246,7 @@ export function renderAccount(ordersCount) {
 
 function orderCard(order, paid, stage, dateText) {
   const card = document.createElement("div");
-  card.className = "order";
+  card.className = "order card";
   const lines = order.items.map(function (i) {
     return esc(i.name) + " × " + i.quantity + " = " + fmt(i.price * i.quantity) + " ₽";
   }).join("\n");
@@ -321,7 +321,7 @@ export function renderBank(available, transactions) {
   }
   transactions.forEach(function (t) {
     const card = document.createElement("div");
-    card.className = "order";
+    card.className = "order card";
     let info = "Сумма: " + fmt(t.amount) + " ₽ • Проценты: " + fmt(t.interest) + " ₽";
     if (t.orderId !== null) info += " • Заказ №" + t.orderId;
     card.innerHTML =
@@ -617,7 +617,7 @@ export function renderAnalytics(data) {
   ];
   for (const pair of stats) {
     const card = document.createElement("div");
-    card.className = "stat-card";
+    card.className = "stat-card card";
     const label = document.createElement("div");
     label.className = "stat-label";
     label.textContent = pair[0];
@@ -632,7 +632,7 @@ export function renderAnalytics(data) {
   for (const pair of payments) {
     const share = data.sales === 0 ? 0 : Math.round(pair[1] / data.sales * 100);
     const card = document.createElement("div");
-    card.className = "pay-card";
+    card.className = "pay-card card";
     card.innerHTML =
       '<div class="pay-card-head"><span>' + pair[0] + "</span><b>" + fmtMoney(pair[1]) + " ₽</b></div>" +
       '<div class="share-bar"><i style="width:' + share + '%"></i></div>' +
