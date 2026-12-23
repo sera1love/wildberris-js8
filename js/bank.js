@@ -1,4 +1,4 @@
-import { INTEREST_RATE, TX, ORDER_STATUS } from "./constants.js";
+import { INTEREST_RATE, TX } from "./constants.js";
 import { parseAmount } from "./validators.js";
 import * as store from "./store.js";
 
@@ -36,10 +36,6 @@ export function paidOrderIds() {
     if (isOrderPaid(o.id)) ids.push(o.id);
   }
   return ids;
-}
-
-export function orderStatus(orderId) {
-  return isOrderPaid(orderId) ? ORDER_STATUS.paid : ORDER_STATUS.created;
 }
 
 export function transactionsSorted() {
