@@ -2,16 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Shopping</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./styles/main.css">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
       <h1 class="logo">Online<span>Shopping</span></h1>
-      <nav class="nav">
+      <nav class="nav" aria-label="Основная навигация">
         <button id="navCatalog" class="nav-btn active">Каталог</button>
         <button id="navCart" class="nav-btn">Корзина</button>
         <button id="navAccount" class="nav-btn">Личный кабинет</button>
@@ -24,7 +24,7 @@
         <span id="headerUnits">0 шт.</span>
         <span id="headerTotal">0 ₽</span>
       </div>
-      <span class="version">v7.0</span>
+      <span class="version">v8.0</span>
     </div>
   </header>
 
@@ -202,7 +202,9 @@
 
         <div class="panel">
           <h2>История операций</h2>
-          <div id="bankHistory" class="history-list">Операций пока нет</div>
+          <div class="table-wrap">
+            <div id="bankHistory" class="history-list">Операций пока нет</div>
+          </div>
         </div>
       </div>
     </section>
@@ -210,7 +212,9 @@
     <section id="sectionHistory" class="section hidden">
       <div class="panel">
         <h2>История заказов</h2>
-        <div id="historyList" class="history-list">История доступна после учебного входа.</div>
+        <div class="table-wrap">
+          <div id="historyList" class="history-list">История доступна после учебного входа.</div>
+        </div>
       </div>
     </section>
 
@@ -277,7 +281,7 @@
               <option value="name">По названию</option>
             </select>
           </div>
-          <div class="admin-table-wrap">
+          <div class="table-wrap">
             <table class="admin-table">
               <thead><tr><th>ID</th><th>Название</th><th>Категория</th><th>Цена</th><th>Состояние</th><th>Ссылки</th><th>Действия</th></tr></thead>
               <tbody id="productsTbody"></tbody>
@@ -341,7 +345,9 @@
               <option value="COMPLETED">COMPLETED</option>
             </select>
           </div>
-          <div id="adminOrdersList" class="history-list"></div>
+          <div class="table-wrap">
+            <div id="adminOrdersList" class="history-list"></div>
+          </div>
           <p class="hint">Стадия обработки — не статус оплаты. Оплата выполняется только в разделе «История заказов» через банк.</p>
         </div>
       </div>
@@ -361,7 +367,7 @@
     </section>
 
     <footer class="footer">
-      <span>Online Shopping — Frontend v7.0 — ES Modules</span>
+      <span>Online Shopping — Frontend v8.0 — Design System</span>
       <span>os_profile • os_cart • os_orders • os_bank • os_catalog • os_order_admin</span>
     </footer>
   </main>
